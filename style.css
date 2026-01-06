@@ -1,0 +1,174 @@
+body {
+    background-color: rgb(219, 234, 247);
+}
+
+h1 {
+    text-align: center;
+}
+
+h3 {
+    text-align: center;
+}
+
+.santahat {
+    margin-left: 35%;
+    margin-top: 2%;
+}
+
+.morph {
+    width: 320px; /* match your image size */
+    aspect-ratio: 4 / 3;
+}
+
+.morph__toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.morph__stage {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    overflow: hidden; /* helps the “morph” feel */
+}
+
+.morph__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity, filter, clip-path;
+}
+
+/* Initial states */
+.morph__img--a {
+    opacity: 1;
+    transform: rotateZ(0deg) scale(1);
+    filter: blur(0px);
+    clip-path: circle(150% at 50% 50%); /* fully visible */
+}
+
+.morph__img--b {
+    opacity: 0;
+    transform: rotateZ(180deg) scale(1.04); /* start mid-rotation */
+    filter: blur(8px);
+    clip-path: circle(0% at 50% 50%); /* hidden */
+}
+
+/* When toggled, animate A out and B in (clockwise) */
+.morph__toggle:hover + .morph__stage .morph__img--a {
+    animation: aOut 700ms ease-in-out forwards;
+}
+
+.morph__toggle:hover + .morph__stage .morph__img--b {
+    animation: bIn 700ms ease-in-out forwards;
+}
+
+/* Reverse when untoggled */
+.morph__toggle:not(:hover) + .morph__stage .morph__img--a {
+    animation: aIn 700ms ease-in-out forwards;
+}
+
+.morph__toggle:not(:hover) + .morph__stage .morph__img--b {
+    animation: bOut 700ms ease-in-out forwards;
+}
+
+@keyframes aOut {
+    0% {
+        opacity: 1;
+        transform: rotateZ(0deg) scale(1);
+        filter: blur(0px);
+        clip-path: circle(150% at 50% 50%);
+    }
+    60% {
+        opacity: 0.35;
+        transform: rotateZ(120deg) scale(1.03);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 0;
+        transform: rotateZ(180deg) scale(1.05);
+        filter: blur(10px);
+        clip-path: circle(0% at 50% 50%);
+    }
+}
+
+@keyframes bIn {
+    0% {
+        opacity: 0;
+        transform: rotateZ(180deg) scale(1.05);
+        filter: blur(10px);
+        clip-path: circle(0% at 50% 50%);
+    }
+    40% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 1;
+        transform: rotateZ(360deg) scale(1);
+        filter: blur(0px);
+        clip-path: circle(150% at 50% 50%);
+    }
+}
+
+@keyframes aIn {
+    0% {
+        opacity: 0;
+        transform: rotateZ(180deg) scale(1.05);
+        filter: blur(10px);
+        clip-path: circle(0% at 50% 50%);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateZ(360deg) scale(1);
+        filter: blur(0px);
+        clip-path: circle(150% at 50% 50%);
+    }
+}
+
+@keyframes bOut {
+    0% {
+        opacity: 1;
+        transform: rotateZ(360deg) scale(1);
+        filter: blur(0px);
+        clip-path: circle(150% at 50% 50%);
+    }
+    100% {
+        opacity: 0;
+        transform: rotateZ(540deg) scale(1.05);
+        filter: blur(10px);
+        clip-path: circle(0% at 50% 50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .morph__toggle:checked + .morph__stage .morph__img--a,
+    .morph__toggle:checked + .morph__stage .morph__img--b,
+    .morph__toggle:not(:checked) + .morph__stage .morph__img--a,
+    .morph__toggle:not(:checked) + .morph__stage .morph__img--b {
+        animation: none;
+    }
+    .morph__img--a {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        clip-path: none;
+    }
+    .morph__img--b {
+        opacity: 0;
+        transform: none;
+        filter: none;
+        clip-path: none;
+    }
+    .morph__toggle:checked + .morph__stage .morph__img--a {
+        opacity: 0;
+    }
+    .morph__toggle:checked + .morph__stage .morph__img--b {
+        opacity: 1;
+    }
+}
